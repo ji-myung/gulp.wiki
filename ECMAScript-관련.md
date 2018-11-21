@@ -1,3 +1,12 @@
+
+### 자바스크립트는
+ >##### - 1995년 넷스케이프(Netscape)의 Brendan Eich에 의해 개발된 언어이고, Mocha -> LiveScript -> JavaScript 의 네이밍 변천사를 갖고 있다.
+ >##### - 1997년 ECMA 표준이 되었고 공식적인 명칭은 ECMAScript 이다.
+ >##### - ECMAScript + BOM(Browser Object Model) + DOM(Document Object Model)라는 1개의 코어와 2개의 모델로 이루어져있다.
+
+# ES History
+ - ES3(1999) -> ES5(2009) -> ES6(ES202015) -> ES7(ES2016) -> ES8(ES2017) -> ES9(ES2018) -> ES10(ES2019)
+
 ## ES6 (ES2015)
 
 > 간단한 설명
