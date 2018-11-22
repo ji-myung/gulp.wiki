@@ -2,7 +2,23 @@
 ### 자바스크립트는
  >##### - 1995년 넷스케이프(Netscape)의 Brendan Eich에 의해 개발된 언어이고, Mocha -> LiveScript -> JavaScript 의 네이밍 변천사를 갖고 있다.
  >##### - 1997년 ECMA 표준이 되었고 공식적인 명칭은 ECMAScript 이다.
- >##### - ECMAScript + BOM(Browser Object Model) + DOM(Document Object Model)라는 1개의 코어와 2개의 모델로 이루어져있다.
+ >##### - 1개의 코어와 2개의 모델로 이루어져있다. ( ECMAScript + BOM(Browser Object Model) + DOM(Document Object Model) )
+
+# ECMAScript Editions
+
+| Version | Official Name | Desc |
+| 1   | ECMAScript 1 (1997)   | 초판 |
+| 2   | ECMAScript 2 (1998)   | Editorial changes only |
+| 3   | ECMAScript 3 (1999)   | 정규표현식 추가, try/catch 추가 |
+| 4   | ECMAScript 4          | Never released. |
+| 5   | ECMAScript 5 (2009)   | "엄격 모드" 추가, JSON 지원, String.trim() 추가, Array.isArray() 추가, 배열 반복 메소드 추가 |
+| 5.1 | ECMAScript 5.1 (2011) | Editorial changes |
+| 6   | ECMAScript 2015  | let 과 const 추가, 기본 매개 변수 값 추가, Array.find() 추가, Array.findIndex() 추가 |
+| 7   | ECMAScript 2016  | 지수 연산자 (**) 추가, Array.prototype.includes 추가 |
+| 8   | ECMAScript 2017  |  |
+| 9   | ECMAScript 2018  |  |
+| 10  | ECMAScript 2019 |  |
+
 
 # ES History
  - ES3(1999) -> ES5(2009) -> ES6(ES202015) -> ES7(ES2016) -> ES8(ES2017) -> ES9(ES2018) -> ES10(ES2019)
