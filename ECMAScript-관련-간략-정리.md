@@ -1,4 +1,6 @@
 
+***
+
 ## 자바스크립트는
  >##### - 1995년 넷스케이프(Netscape)의 Brendan Eich에 의해 개발된 언어이고, Mocha -> LiveScript -> JavaScript 의 네이밍 변천사를 갖고 있다.
  >##### - 1997년 ECMA 표준이 되었고 공식적인 명칭은 ECMAScript 이다.
