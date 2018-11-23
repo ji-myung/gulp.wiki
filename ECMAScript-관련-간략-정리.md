@@ -9,7 +9,7 @@
 
 | Ver | Official Name | Desc |
 | --- | ----------------------------------------- | ---- |
-| 1   | ECMAScript 1 (1997)   | 초판 |
+| 1   | ECMAScript 1&nbsp;(1997)   | 초판 |
 | 2   | ECMAScript 2 (1998)   | Editorial changes only |
 | 3   | ECMAScript 3 (1999)   | `정규표현식`,&nbsp; ```try/catch``` 추가 |
 | 4   | ECMAScript 4          | Never released |
