@@ -8,7 +8,7 @@
  >##### - ECMAScript 는 종종 ES로 축약된다.
 
 | Ver | Official Name         | Desc |
-| --- | --------------------- | -------------------------------------------- |
+| :--- | :--------------------- | :-------------------------------------------- |
 | 1   | ECMAScript 1 (1997)   | 초판 |
 | 2   | ECMAScript 2 (1998)   | Editorial changes only |
 | 3   | ECMAScript 3 (1999)   | `정규표현식`,&nbsp; ```try/catch``` 추가 |
@@ -20,7 +20,6 @@
 | 8   | ECMAScript 2017       | ```Shared Memory```,&nbsp; ```Async functions```,&nbsp; ```string padding```,&nbsp; ```new Object properties``` 추가 |
 | 9   | ECMAScript 2018       | ```rest/spread properties```,&nbsp; ```Asynchronous iteration```,&nbsp; ```Promise.finally()```,&nbsp; ```RegExp``` 추가 |
 | 10  | ECMAScript 2019       |  |
-| &emsp;&emsp; | &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; | &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; |
 
 ## ES6 (ES2015)
 
