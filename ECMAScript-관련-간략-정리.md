@@ -7,7 +7,7 @@
 ## ECMAScript Editions
  >##### - ECMAScript 는 종종 ES로 축약된다.
 
-| Ver | <div><span style="width: 1000px;">Official Name</span></div>         | Desc |
+| Ver | <div style="width: '1000px'">Official Name</div>         | Desc |
 | --- | --------------------- | ---- |
 | 1   | ECMAScript 1 (1997)   | 초판 |
 | 2   | ECMAScript 2 (1998)   | Editorial changes only |
