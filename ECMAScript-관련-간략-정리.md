@@ -14,7 +14,7 @@
 | 3   | ECMAScript 3 (1999)   | `정규표현식`,&nbsp; ```try/catch``` 추가 |
 | 4   | ECMAScript 4          | Never released |
 | 5   | ECMAScript 5 (2009)   | JSON 지원, ```String.trim()```,&nbsp; ```Array.isArray()```,&nbsp; ```엄격 모드```,&nbsp; ```배열 반복 메소드``` 추가 |
-| 5.1 | ECMAScript 5.1 (2011) &emsp; | Editorial changes |
+| 5.1 | ECMAScript 5.1 (2011) &emsp;&emsp;&emsp;&emsp; | Editorial changes |
 | 6   | ECMAScript 2015       | ```let 과 const```,&nbsp; ```Array.find()```,&nbsp; ```Array.findIndex()```,&nbsp; ```기본 매개 변수 값``` 추가 |
 | 7   | ECMAScript 2016       | ```지수 연산자(**)```,&nbsp; ```Array.prototype.includes``` 추가 |
 | 8   | ECMAScript 2017       | ```Shared Memory```,&nbsp; ```Async functions```,&nbsp; ```string padding```,&nbsp; ```new Object properties``` 추가 |
