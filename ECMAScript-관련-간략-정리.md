@@ -9,8 +9,8 @@
 
 | Ver | Official Name | Desc |
 | --- | ----------------------------------------- | ---- |
-| 1   | ECMAScript&nbsp;1&nbsp;(1997)   | 초판 |
-| 2   | ECMAScript&nbsp;2&nbsp;(1998)   | Editorial changes only |
+| 1   | ECMAScript 1 (1997)   | 초판 |
+| 2   | ECMAScript 2 (1998)   | Editorial changes only |
 | 3   | ECMAScript 3 (1999)   | `정규표현식`,&nbsp; ```try/catch``` 추가 |
 | 4   | ECMAScript 4          | Never released |
 | 5   | ECMAScript 5 (2009)   | JSON 지원, ```String.trim()```,&nbsp; ```Array.isArray()```,&nbsp; ```엄격 모드```,&nbsp; ```배열 반복 메소드``` 추가 |
