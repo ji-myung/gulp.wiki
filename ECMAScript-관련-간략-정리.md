@@ -7,8 +7,8 @@
 ## ECMAScript Editions
  >##### - ECMAScript 는 종종 ES로 축약된다.
 
-| Ver | <font style="width: '1000px';">Official Name</font> | Desc |
-| --- | ----------------------------------------- | ---- |
+| Ver | Official Name    &emsp;&emsp;&emsp;&emsp; | Desc |
+| --- | --------------------- | -------------------------------------------- |
 | 1   | ECMAScript 1 (1997)   | 초판 |
 | 2   | ECMAScript 2 (1998)   | Editorial changes only |
 | 3   | ECMAScript 3 (1999)   | `정규표현식`,&nbsp; ```try/catch``` 추가 |
