@@ -159,7 +159,20 @@ console.log(module.a, module.default, module.c); // 1, 2, 3
  | all   | 여러 promise 들이 모두 완료될 때, 실행하기 위해 사용 |
 
 ```
-ex 1)
+ex 1) ES5
+
+async(1, function() {
+  async(2, function() {
+    async(3, function() {
+      async(4, function() {
+        console.log('작업완료');
+      });
+    });
+  });
+});
+
+ex 2) ES6 Promise
+
 const promise1 = (flag) => {
   return new Promise((resolve, reject) => {
     // 비동기를 표현하기 위해 setTimeout 함수를 사용 
