@@ -161,11 +161,11 @@ console.log(module.a, module.default, module.c); // 1, 2, 3
 ```
 ex 1) ES5
 
-async(1, function() {
-  async(2, function() {
-    async(3, function() {
-      async(4, function() {
-        console.log('작업완료');
+loadFile('f1', function() {
+  loadFile('f2', function() {
+    loadFile('f3', function() {
+      loadFile('f4', function() {
+        console.log('작업완료...');
       });
     });
   });
