@@ -82,39 +82,53 @@ ex 2) 블록 내에서 호이스팅은 되었지만 TDZ 에 접근하여 에러 
 
 
 ### 2. 화살표 함수 (Arrow function)
- - Lexical Scope 로써 this를 동적으로 바인딩하지 않아도 된다.
-   즉, 자신만의 this를 생성하지 않고 자신을 포함하고 있는 context의 this를 이어 받는다.
- - 
+ - Lexical Scope 로써 this 를 동적으로 바인딩하지 않아도 된다.<br>
+   즉, 자신만의 this 를 생성하지 않고 자신을 포함하고 있는 context 의 this 를 이어 받는다.
 
 ```
  ex) ES5
 
   var cnt = 3;
-  arr.map(function(x) {
-    return x * this.cnt;
-  }.bind(this));
+  arr.map(function(x) { return x * this.cnt; }.bind(this));
 
  ex) ES6
 
   const cnt = 3;
   arr.map(x => x * cnt);
 ```
+ - 매개변수에 default 값 적용 가능
+```
+ ex)
+
+ const printMsg = (msg = 'hello') => { console.log(msg); };
+```
+ - 매개변수에 rest 파라미터(...)를 사용하여 가변인자들을 함수 내부에 배열로 전달할 수 있다.
+```
+ ex)
+
+ const sum = (...args) => args.reduce((pre, cur) => pre + cur);
+ sum(1, 2, 3, 4);
+```
 
 
 ### 3. 모듈화 지원
-
+ - 
 
 
 ### 4. 콜백 지옥에서 구원해줄 Promise
+ - 
 
 
 ### 5. Default, Rest 파라미터
+ - 
 
 
 ### 6. 해체 할당, Spread 연산자
+ - 
 
 
 ### 7. 템플릿 리터럴
+ - 
 
 
 
