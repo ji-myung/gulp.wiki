@@ -142,6 +142,7 @@ console.log(module.a, module.default, module.c); // 1, 2, 3
 
 ### 4. Promise
  - Promise state
+
  |           | 상태 | Desc |
  | --------- | ---- | ---- |
  | Pending   | 대기 | 아직 약속을 수행 중인 상태(new Promise 가 생성된 직후부터 resolve 혹은 reject 가 호출되기 전까지) |
@@ -150,6 +151,7 @@ console.log(module.a, module.default, module.c); // 1, 2, 3
  | Settled   | 종료 | 약속이 지켜졌든 안지켜졌든 일단 결론이 난 상태 |
 
  - Promise 객체에는 아래와 같은 API 가 존재한다.
+
  |       | Desc |
  | ----- | ---- |
  | then  | Promise 객체에는 정상적으로 비동기 작업이 완료되었을 때 호출 |
