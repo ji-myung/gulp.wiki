@@ -145,7 +145,7 @@ console.log(module.a, module.default, module.c); // 1, 2, 3
 
  |           | 상태 | Desc |
  | --------- | ---- | ---- |
- | Pending   | 대기 | 아직 약속을 수행 중인 상태(new Promise 가 생성된 직후부터 resolve 혹은 reject 가 호출되기 전까지) |
+ | Pending   | 대기 | 아직 약속을 수행 중인 상태<br>(new Promise 가 생성된 직후부터 resolve 혹은 reject 가 호출되기 전까지) |
  | Fulfilled | 이행 | 약속이 지켜진 상태 |
  | Rejected  | 실패 | 약속이 지켜지지 못한 상태 |
  | Settled   | 종료 | 약속이 지켜졌든 안지켜졌든 일단 결론이 난 상태 |
