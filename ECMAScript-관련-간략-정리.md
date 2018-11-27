@@ -112,7 +112,32 @@ ex 2) 블록 내에서 호이스팅은 되었지만 TDZ 에 접근하여 에러 
 
 
 ### 3. 모듈화 지원
- - 
+ - ES6 모듈을 지원하지 않는 브라우저에서 사용하기 위해서는 SystemJS, RequireJS 등의 모듈 로더 또는 Webpack 등의 모듈번들러를 사용하여야 한다.
+
+ |        | desc |
+ | ------ | ---- |
+ | import | 모듈을 불러올 때 사용한다 |
+ | export | 변수, 함수, 클래스를 외부의 스크립트로 모듈화 할 때 사용한다 |
+
+```
+ex 1) Module.js
+
+const a = 1;
+const b = 2;
+export { a };
+export const c = 3;
+export default b;
+
+ex 2) Main.js
+
+import d, { a, c as k } from './Module';
+console.log(a, d, k); // 1, 2, 3
+
+ex 3) Main.js
+
+import * as module from './Module';
+console.log(module.a, module.default, module.c); // 1, 2, 3
+```
 
 
 ### 4. 콜백 지옥에서 구원해줄 Promise
