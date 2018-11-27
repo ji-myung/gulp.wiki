@@ -26,13 +26,18 @@
 
 > 간단한 설명
 
-### 1. 함수 단위 스코프에서 블록 단위 스코프로 변경
+ | name | desc |
+ |:----:| ---- |
+ | var | 변수(variable)의 앞 3글자를 딴 것으로 변수 선언 시 사용 |
+ | const | 상수를 선언할 때 사용 |
+ | let | 기존 var 와 같지만, 블록 단위 scope + TDZ 존재의 차이 |
+ | Lexical Scope | 변수나 함수가 정의된 곳의 context 사용 |
+ | Dynamic Scope | 변수나 함수가 불려진 곳의 context 사용 |
 
-### 2. 호이스팅이 사라진 것 같은 효과 (const / let)
-
- - 용어 설명
-   + const 는 상수를 선언할 때 사용
-   + let 은 기존 var 와 같지만, 블록 단위 scope + TDZ 존재의 차이
+### 1. 호이스팅이 사라진 것 같은 효과
+ - 함수 단위 scope / 블록 단위 scope
+   + 함수 단위 scope (var)
+   + 블록 단위 scope (const/let)
 
  - ES6(const/let) 가 ES5(var) 와는 달리
    + 별도의 블록 스코프가 생성되어 해당 영역으로 들어간다.
@@ -76,12 +81,42 @@ ex 2) 블록 내에서 호이스팅은 되었지만 TDZ 에 접근하여 에러 
 ```
 
 
-- this를 동적으로 바인딩하지 않는 화살표 함수
-- 모듈화 지원
-- 콜백 지옥에서 구원해줄 Promise
-- Default, Rest 파라미터
-- 해체 할당, Spread 연산자
-- 템플릿 리터럴
+### 2. 화살표 함수 (Arrow function)
+ - Lexical Scope 로써 this를 동적으로 바인딩하지 않아도 된다.
+   즉, 자신만의 this를 생성하지 않고 자신을 포함하고 있는 context의 this를 이어 받는다.
+ - 
+
+```
+ ex) ES5
+
+  var cnt = 3;
+  arr.map(function(x) {
+    return x * this.cnt;
+  }.bind(this));
+
+ ex) ES6
+
+  const cnt = 3;
+  arr.map(x => x * cnt);
+```
+
+
+### 3. 모듈화 지원
+
+
+
+### 4. 콜백 지옥에서 구원해줄 Promise
+
+
+### 5. Default, Rest 파라미터
+
+
+### 6. 해체 할당, Spread 연산자
+
+
+### 7. 템플릿 리터럴
+
+
 
 
 ## ES2017/ES8
