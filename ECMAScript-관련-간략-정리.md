@@ -140,8 +140,73 @@ console.log(module.a, module.default, module.c); // 1, 2, 3
 ```
 
 
-### 4. 콜백 지옥에서 구원해줄 Promise
- - 
+### 4. Promise
+ - Promise state
+ |           | 상태 | Desc |
+ | --------- | ---- | ---- |
+ | Pending   | 대기 | 아직 약속을 수행 중인 상태(new Promise 가 생성된 직후부터 resolve 혹은 reject 가 호출되기 전까지) |
+ | Fulfilled | 이행 | 약속이 지켜진 상태 |
+ | Rejected  | 실패 | 약속이 지켜지지 못한 상태 |
+ | Settled   | 종료 | 약속이 지켜졌든 안지켜졌든 일단 결론이 난 상태 |
+
+ - Promise 객체에는 아래와 같은 API 가 존재한다.
+ |       | Desc |
+ | ----- | ---- |
+ | then  | Promise 객체에는 정상적으로 비동기 작업이 완료되었을 때 호출 |
+ | catch | promise error 를 처리 |
+ | all   | 여러 promise 들이 모두 완료될 때, 실행하기 위해 사용 |
+
+```
+ex 1)
+const promise1 = (flag) => {
+  return new Promise((resolve, reject) => {
+    // 비동기를 표현하기 위해 setTimeout 함수를 사용 
+    window.setTimeout(() => {
+      if (flag) {
+        // 첫번째 Promise 완료
+        resolve("완료"); // Fulfilled(이행)
+      } else {
+        reject("실패""); // Rejected(실패)
+      }
+    }, 3000);
+  }
+}
+
+const promise2 = (flag) => {
+  return new Promise((resolve, reject) => {
+    window.setTimeout(() => {
+      if (flag) {
+        // 두번째 Promise 완료
+        resolve("완료"); // Fulfilled(이행)
+      } else {
+        reject("실패""); // Rejected(실패)
+      }
+    }, 3000);
+  }
+}
+
+
+promise1(true)
+  .then((msg) => {
+    console.log(msg); // 성공 시
+  }, (errorMsg) => {
+    console.error(errorMsg); // 실패 시
+  })
+  .catch(() => {
+    console.log('Error 발생'); // 체이닝 중간에 Error 발생 시, catch 로 잡을 수 있다.
+  })
+  .then((msg) => {
+    console.log(msg)
+  });
+
+
+Promise.all([promise1(), promise2()]).then(function (values) {
+  console.log("모두 완료", values);
+});
+```
+
+
+
 
 
 ### 5. Default, Rest 파라미터
