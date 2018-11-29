@@ -200,7 +200,7 @@ const promise2 = (flag) => {
   }
 }
 
-
+// promise start
 promise1(true)
   .then((msg) => {
     console.log(msg); // 성공 시
@@ -214,13 +214,11 @@ promise1(true)
     console.log(msg)
   });
 
-
+// all
 Promise.all([promise1(), promise2()]).then(function (values) {
   console.log("모두 완료", values);
 });
 ```
-
-
 
 
 
