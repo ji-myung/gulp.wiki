@@ -157,6 +157,7 @@ console.log(module.a, module.default, module.c); // 1, 2, 3
  | then  | Promise 객체에는 정상적으로 비동기 작업이 완료되었을 때 호출 |
  | catch | promise error 를 처리 |
  | all   | 여러 promise 들이 모두 완료될 때, 실행하기 위해 사용 |
+ | race  | 여러 promise 들 중, 제일 먼저 완성된 결과 하나 |
 
 ```
 ex 1) ES5
@@ -217,6 +218,11 @@ promise1(true)
 // all
 Promise.all([promise1(), promise2()]).then(function (values) {
   console.log("모두 완료", values);
+});
+
+// race
+Promise.all([promise1(), promise2()]).then(function (values) {
+  console.log("제일 먼저 완성된 결과 하나", values);
 });
 ```
 
