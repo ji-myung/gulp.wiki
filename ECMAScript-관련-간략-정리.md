@@ -16,7 +16,7 @@
 | 4   | ECMAScript 4          | Never released |
 | 5   | ECMAScript 5 (2009)   | JSON 지원, `String.trim()`,&nbsp; `Array.isArray()`,&nbsp; `엄격 모드`,&nbsp; `배열 반복 메소드` 추가 |
 | 5.1 | ECMAScript 5.1 (2011) &emsp;&emsp;&emsp;&emsp;&emsp; | Editorial changes |
-| 6   | ECMAScript 2015       | `let 과 const`,&nbsp; `Array.find()`,&nbsp; `Array.findIndex()`,&nbsp; `기본 매개 변수 값` 추가 |
+| 6   | ECMAScript 2015       | `let 과 const`,&nbsp; `Symbol`,&nbsp; `Array.find()`,&nbsp; `Array.findIndex()`,&nbsp; `기본 매개 변수 값` 추가 |
 | 7   | ECMAScript 2016       | `지수 연산자(**)`,&nbsp; `Array.prototype.includes` 추가 |
 | 8   | ECMAScript 2017       | `Shared Memory`,&nbsp; `Async functions`,&nbsp; `string padding`,&nbsp; `new Object properties` 추가 |
 | 9   | ECMAScript 2018       | `rest/spread properties`,&nbsp; `Asynchronous iteration`,&nbsp; `Promise.finally()`,&nbsp; `RegExp` 추가 |
@@ -111,7 +111,64 @@ ex 2) 블록 내에서 호이스팅은 되었지만 TDZ 에 접근하여 에러 
 ```
 
 
-### 3. 모듈화 지원
+### 3. Symbol
+ - 새로 선보인 원시 타입이다. (Number, String, Object, Boolean, Undefined, Null, Symbol)
+
+```
+typeof Symbol();  // 'symbol'
+
+// 심볼 생성
+Symbol('..'); // 고유한 심볼을 리턴
+```
+
+ - 객체에 Unique 한 속성을 만들기 위해서 필요하고, Unique 하기 때문에 충돌하지 않는다.
+
+```
+var s1 = Symbol('mySymbol');
+var s2 = Symbol('mySymbol');
+
+s1 === s2;  // false
+```
+
+ - 객체 속성을 순회하기 위한 for in, Object.keys(obj), Object.getOwnPropertyNames(obj) 에 걸리지 않는다.
+
+```
+var prop2 = Symbol('prop2')
+var obj = {
+    prop1: 1,
+    [prop2]: 2,
+};
+
+for (var key in obj) {
+    console.log(key);  // prop1 만 출력됨
+}
+
+obj[prop2];  // 2, 대괄호[]로만 접근 가능
+```
+
+ - Object.getOwnPropertySymbols(obj) 를 사용하면 심볼 키들을 조회할 수 있고, <br> Reflect.ownKeys(obj) 에서는 문자열 키와 심볼 키를 모두 조회할 수 있다.
+
+ - 상용 심볼은 특별한 용도를 위해서 미리 만들어 놓은 것이다. (표준에 정의된 심볼 사용)
+
+  + `Symbol.iterator`: 이터러블한 객체를 정의하기 위한 심볼
+  + `Symbol.hasInstance`: instanceof 를 확장하기 위한 심볼
+  + `Symbol.match`: str.match(obj) 메소드는 obj 를 정규표현식으로 변환해서 문자열 검색을 수행하는데, 이 기능을 확장하기 위한 심볼
+  + Etc..
+
+```
+
+```
+
+
+
+
+
+
+
+
+
+
+### 4. 모듈화 지원
  - ES6 모듈을 지원하지 않는 브라우저에서 사용하기 위해서는 SystemJS, RequireJS 등의 모듈 로더 또는 Webpack 등의 모듈번들러를 사용하여야 한다.
 
  |        | desc |
@@ -140,7 +197,7 @@ console.log(module.a, module.default, module.c); // 1, 2, 3
 ```
 
 
-### 4. Promise
+### 5. Promise
  - Promise state
 
  |           | 상태 | Desc |
@@ -227,19 +284,82 @@ Promise.all([promise1(), promise2()]).then(function (values) {
 ```
 
 
+### 5. Iterator
+>##### next 메소드를 구현하고 있고, done과 value 속성을 가진 객체를 반환하는 객체
+ - `Iterable`: Symbol.iterator 라는 메서드를 가지고있는 객체 (이 메서드가 Iterator 를 반환한다)
+ - `for of` 루프는 순회를 시작하기 전, `[Symbol.iterator]()` 메소드를 호출하여 이터레이터 객체를 얻은 후, <br> 순차적으로 `next()` 메소드를 호출하면서 하나씩 순회한다.
 
-### 5. Default, Rest 파라미터
+```
+ex) 0 을 무한반복하는 Iterator
+
+var zeroesForeverIterator = {
+  [Symbol.iterator]: function () {
+    return this;
+  },
+  next: function () {
+    return {done: false, value: 0};
+  }
+};
+```
+
+
+### 6. Generator
+>##### function* 문으로 시작하고 yield 문이 있다.
+
+ - 제네레이터 객체는 이터레이터 객체
+ - 제네레이터 함수는 이터러블 객체이다(이터레이터를 반환함)
+ - 제네레이터 함수의 작동 순서
+  + 1. 제네레이터 함수를 일단 처음 실행해도 아무일도 일어나지 않는다. 그냥 제네레이터 객체가 리턴된다.
+  + 2. 제네레이터 객체는 next() 메소드를 실행할 때마다 다음 yield 문까지 실행되고 정지한다. 다시 next()를 실행하면 아까 멈췄던 yield 부터 다음 yield까지 실행하고 다시 정지한다.
+  + 3. 더 이상 yield가 없으면 제네레이터의 실행은 완전히 종료된다.
+
+```
+function* myGen() {
+  yield 1;
+  yield 2;
+  yield 3;
+  return 4;
+}
+
+const myItr = myGen();
+console.log(myItr.next());  // { value:1, done:false }
+console.log(myItr.next());  // { value:2, done:false }
+console.log(myItr.next());  // { value:3, done:false }
+console.log(myItr.next());  // { value:4, done:true }
+```
+
+```
+// yield 키워드 뒤의 값은 next() 함수의 반환값으로 전달
+
+function *myGen() {
+    const x = yield 1;       // x = 10
+    const y = yield (x + 1); // y = 20
+    const z = yield (y + 2); // z = 30
+    return x + y + z;
+}
+
+const myItr = myGen();
+console.log(myitr.next());   // { value:1, done:false }
+console.log(myitr.next(10)); // { value:11, done:false }
+console.log(myitr.next(20)); // { value:22, done:false }
+console.log(myitr.next(30)); // { value:60, done:true }
+```
+
+ - 참고 - https://meetup.toast.com/posts/73
+
+### 7. Default, Rest 파라미터
  - 
 
 
-### 6. 해체 할당, Spread 연산자
+### 8. 해체 할당, Spread 연산자
  - 
 
 
-### 7. 템플릿 리터럴
+### 9. 템플릿 리터럴
  - 
 
 
+for in for of 차이
 
 
 ## ES2017/ES8
