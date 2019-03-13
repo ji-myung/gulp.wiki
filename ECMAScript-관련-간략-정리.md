@@ -1,4 +1,6 @@
 
+<span style="color:blue">some *This is Blue italic.* text</span>
+
 ## 자바스크립트는
  >##### - 1995년 넷스케이프(Netscape)의 Brendan Eich에 의해 개발된 언어이고, </br>
  >#####   &ensp; Mocha -> LiveScript -> JavaScript 의 네이밍 변천사를 갖고 있다.
